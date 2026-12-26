@@ -3,7 +3,7 @@
 Unofficial fan translation of **Sugoro Quest++: Dicenics** (スゴロクエスト++ ダイセニクス, Super Famicom, Technos Japan, 1994),
 a dice-driven board game RPG for 1-4 players.
 
-**Status:** v0.96 (beta). Playable start to finish in testing; no known Japanese text left.
+**Status:** v0.97 (beta). Playable start to finish in testing; no known Japanese text left.
 
 ## Patching
 
