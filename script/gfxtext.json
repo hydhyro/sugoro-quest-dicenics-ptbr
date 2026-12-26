@@ -1193,6 +1193,10 @@
      "style": "outline:3:1"
     }
    ]
+  },
+  {
+   "name": "King's Diceman pick panel, 号 -> No. (drawn in tools/panelart.py; tiles 1260B1, map 12A51C)",
+   "type": "kingpanel"
   }
  ]
 }

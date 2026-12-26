@@ -242,6 +242,10 @@ def apply(rom_orig):
             import namekb
             out.update(namekb.blocks(rom_orig))
             continue
+        if screen.get("type") == "kingpanel":
+            import panelart
+            out.update(panelart.king_blocks(rom_orig))
+            continue
         if screen.get("type") == "boxes4":
             bid = screen["block"]
             out.setdefault(bid, bytearray(lz.decompress(rom_orig, int(bid, 16))[0]))

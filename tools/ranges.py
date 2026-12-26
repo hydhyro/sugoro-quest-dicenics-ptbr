@@ -45,6 +45,7 @@ def ranges():
     out += [(a, b, "rank screen names") for a, b in rankart.RANGES]
     out += [(a, b, "name entry key tables, JP-font a-z") for a, b in namekb.RANGES]
     out += [(0x3AF80, 0x3AF84, "panel string rowstart hook"), (0x3AFCF, 0x3AFDD, "panel string draw hook")]
+    out += [(0xC3A6, 0xC3A6, "king panel: tens cell"), (0xC3CE, 0xC3CE, "king panel: ones cell")]
     out.append((build.RANKING, build.RANKING + 39, "default ranking names"))
     return out
 

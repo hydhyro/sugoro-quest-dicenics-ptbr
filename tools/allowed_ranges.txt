@@ -62,6 +62,8 @@
 085E8C-085E8E  # loader -> 126313
 085E7E-085E80  # loader -> 12A6A8
 085EA1-085EA3  # loader -> 128FED
+085E13-085E15  # loader -> 1260B1
+085E1A-085E1C  # loader -> 12A51C
 06B000-06BEFF  # status plates
 027773-027872  # 8x8 panel font: a-z, apostrophe
 06A1C0-06A1DF  # panel art: Diceman lines
@@ -101,4 +103,6 @@
 089840-089EBF  # name entry key tables, JP-font a-z
 03AF80-03AF84  # panel string rowstart hook
 03AFCF-03AFDD  # panel string draw hook
+00C3A6-00C3A6  # king panel: tens cell
+00C3CE-00C3CE  # king panel: ones cell
 039D7A-039DA1  # default ranking names

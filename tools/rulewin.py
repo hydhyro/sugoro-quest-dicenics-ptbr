@@ -81,6 +81,8 @@ def rewrite(sheet, k, lines, x0=9, y0=2, pitch=9):
         if x0 + w > 76:
             raise ValueError(f"{text!r}: {w}px too wide for the window")
         bits = labels.render(text)
+        height = max(y for y in range(8) if any(bits[y::8])) + 1
+        top = min(top, 62 - height)  # row 62 is the frame; the original's 7th line starts 1 px early too
         shift = (64 - w) // 2
         for y in range(8):
             row = 0
@@ -88,7 +90,7 @@ def rewrite(sheet, k, lines, x0=9, y0=2, pitch=9):
                 row = (row << 8) | bits[t * 8 + y]
             row = (row << shift) & ((1 << 64) - 1)
             for c in range(64):
-                if row & (1 << (63 - c)) and top + y < 62:
+                if row & (1 << (63 - c)):
                     sheet.set(*f(x0 + c, top + y), TEXT)
 
 

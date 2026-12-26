@@ -327,6 +327,11 @@ org $07AF80
 org $07AFCF
     JSL cond_draw           ; was JSR $B00D : INC $9F : $99 += $10 : DEC $9D
     NOP #11
+; King's Diceman pick: "No." goes before the number (tools/panelart.py king_blocks), so the digits move one cell right
+org $01C3A5
+    LDA #$0060              ; tens cell, was $005E
+org $01C3CD
+    LDA #$0062              ; ones cell, was $0060
 pullpc
 
 cond_font:

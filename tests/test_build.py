@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import skill  # noqa: E402
 import build  # noqa: E402
+import lz  # noqa: E402
 import names  # noqa: E402
+import rulewin  # noqa: E402
 import script  # noqa: E402
 import text  # noqa: E402
 
@@ -48,6 +50,24 @@ def test_name_pointers(built):
 
 def test_vwf_hook(built):
     assert built[0x40121:0x40125] != bytes.fromhex("22818208")
+
+
+def test_rule_window_last_line_whole():
+    f, ink = rulewin.window_map(2), []
+    sheet = rulewin.load(build.ORIG.read_bytes())
+    rulewin.rewrite(sheet, 2, ["None"] * 7)  # seven lines: the last one must keep every row of the first
+    for top in (2, 55):
+        ink.append([[sheet.get(*f(x, top + y)) == rulewin.TEXT for x in range(9, 76)] for y in range(7)])
+    assert ink[0] == ink[1] and any(ink[1][6])
+
+
+def test_king_panel(built):
+    """"No." cell, then the two cells the digit writer fills; the counter after the number is gone."""
+    a, b = (int.from_bytes(built[r:r + 3], "little") for r in (0x85E13, 0x85E1A))
+    tiles, tmap = (lz.decompress(built, script.lorom(p >> 16 & 0x7F, p & 0xFFFF))[0] for p in (a, b))
+    assert built[0xC3A5:0xC3A8] == b"\xA9\x60\x00" and built[0xC3CD:0xC3D0] == b"\xA9\x62\x00"
+    assert [tmap[i] for i in (0x5E, 0x60, 0x62)] == [0x0B, 0x0A, 0x0A]
+    assert tiles[0xB0:0xC0] != lz.decompress(build.ORIG.read_bytes(), 0x1260B1)[0][0xB0:0xC0]
 
 
 def test_romdiff(built, tmp_path):

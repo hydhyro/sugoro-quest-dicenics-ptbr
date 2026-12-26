@@ -20,6 +20,7 @@
 | Char-select bios | 1177A3, 118017: 2bpp rows (8 tiles per half-row, one colour per character) |
 | Map select | 11CA5A: 2bpp, lines at pixel y (left y19 level; right y2/12/22 per 32-px map) |
 | Rule windows | 11AFE7..11C2C8 = one 128x192 sprite sheet; window k = 80x64 from rows 48k (tools/rulewin.py) |
+| King's Diceman pick panel | BG3: tiles LZ 1260B1 (0x0B = "号", now "No."), map LZ 12A51C -> $7F:D800; digits written by $01:C3A5 (tens) / $01:C3CD (ones), moved one cell right (tools/panelart.py king_blocks) |
 | Name plates | 120CEE 40x16 boxes; load/save boxes 1210D5 |
 | Status plates | raw 0x6B000 + c*0x280 (80x16, copied by $06:F429) - tools/plates.py, script/plates.json |
 | Ranking | 11E23F/11E79E italic names (5-tile spans at tile 0x260/0x280); default names raw 0x39D7A (4 glyph codes) |
