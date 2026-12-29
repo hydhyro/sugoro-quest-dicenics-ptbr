@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "retro-translation",
+  "description": "Skills for fan-translating Japanese retro games into English.",
+  "owner": {
+    "name": "minhnhattonthat",
+    "url": "https://github.com/minhnhattonthat"
+  },
+  "plugins": [
+    {
+      "name": "translate-retro-game",
+      "source": "./",
+      "description": "Playbook and tested tools for fan-translating Japanese retro games (SNES, GBA, NDS, PS1, PSP) into English.",
+      "author": {
+        "name": "minhnhattonthat"
+      },
+      "homepage": "https://github.com/mtlgames/translate-retro-game",
+      "license": "MIT",
+      "keywords": ["rom-hacking", "translation", "fan-translation", "snes", "gba", "nds", "ps1", "psp"]
+    }
+  ]
+}
